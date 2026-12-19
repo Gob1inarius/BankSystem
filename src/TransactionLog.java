@@ -1,5 +1,3 @@
-package bank;
-
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -7,8 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Журнал транзакций. В него пишут сразу много потоков,
- * поэтому все методы синхронизированы.
+ * Журнал транзакций.
  */
 public class TransactionLog {
 
@@ -16,7 +13,6 @@ public class TransactionLog {
 
     public synchronized void add(Transaction.Type type, int fromId, int toId,
             long amount, boolean success, String message) {
-        // номер записи определяется внутри synchronized, поэтому номера не повторяются
         int number = records.size() + 1;
         records.add(new Transaction(number, type, fromId, toId, amount, success, message));
     }
